@@ -1,0 +1,20 @@
+{
+  "app_name": "PolyVoice Enterprise Assistant",
+  "languages": ["en-IN", "hi-IN"],
+  "persona": {
+    "name": "Meera",
+    "style": "professional, warm, concise",
+    "fallback": "Sorry, I did not get that. You can say balance, statement, or agent."
+  },
+  "dialog": [
+    { "id": "welcome", "say": { "en": "Hello! This is Meera from Bharat Utilities. How can I help?", "hi": "नमस्ते! मैं मीरा बोल रही हूँ। कैसे मदद कर सकती हूँ?" } },
+    { "id": "intent_bill", "match": ["bill", "payment", "बिल", "भुगतान"], "action": "get_last_bill", "say": { "en": "Your last bill was {{amount_inr}} rupees, paid on {{paid_on}}.", "hi": "आपका पिछला बिल {{amount_inr}} रुपये था, {{paid_on}} को भुगतान हुआ।" } },
+    { "id": "intent_outage", "match": ["power", "cut", "no electricity", "बिजली"], "action": "check_outage_status", "say": { "en": "Our team is aware of the outage in your area. Estimated restoration: {{eta}}.", "hi": "आपके क्षेत्र में टूट की जानकारी है। अनुमानित समय: {{eta}}।" } },
+    { "id": "handoff", "match": ["agent", "human", "व्यक्ति"], "action": "transfer_to_queue", "queue": "utilities_tier1" }
+  ],
+  "voice_quality": {
+    "barge_in_enabled": true,
+    "endpointing_ms": 500,
+    "interruption_grace": true
+  }
+}
